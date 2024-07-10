@@ -120,7 +120,7 @@ Next, we need to add the conversation history to the prompt. We can use a loop t
 ```html
 <message role="'system'">
     ...
-    <for each="message" in="self.history">
+    <for var="message" in="self.history">
         {message[0]}: {message[1]}
     </for>
 </message>
