@@ -197,7 +197,7 @@ Next, add a decorator before the `generate_message` function:
 
 ```python
 @petal('chat', 'generate', bind=True, model_name='gpt-4o')
-def generate_message(self, to: 'Chatter', topic: str):
+def generate_message(self, to, topic):
     pass
 ```
 
