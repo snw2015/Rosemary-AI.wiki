@@ -30,10 +30,13 @@ def generate_message(self, to, topic):
     pass
 
 def talk_to(self, to, topic):
-    message = self.generate_message(to, topic)
+    message = self.generate_message(to=to, topic=topic)
     self.history.append((self.name, message))
     to.receive(self.name, message)
 ```
+
+> [!Warning]
+> Do not omit the keyword parameter notation `to=to, topic=topic` when using the `generate_message` function (don't write `generate_message(to, topic)`). It is necessary for Rosemary to know the name of the parameters by passing them in this style.
 
 Even if we have not implemented the `generate_message` function now, we decided that it should take another `Chatter` and a topic string as input and output a message string. That will help us design our RML template later.
 
