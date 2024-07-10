@@ -4,7 +4,7 @@ The wiki page is under construction. If you find any problems about using the pa
 If you have not, we highly recommand you to first try the 'quick-start' example on the [GitHub homepage](https://github.com/snw2015/Rosemary-AI) for brief understanding of the package.
 
 ## Examples
-### [Chatting Simulator]()
+### [Chatting Simulator](ChatSim.md)
 ### [Infinite Chatbot]()
 
 ## Basic Guides
