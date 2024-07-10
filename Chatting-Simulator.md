@@ -173,9 +173,9 @@ The `parser` used in this case is simple. Add following code into the `petal`:
 </parser>
 ```
 
-Some explanation is needed here. A `parser` works like a regular expression. It tries its best to match the response from the model to the pattern you gives to it. In this case, the "pattern" is "[[someone's name]]: [[some message]]". We put an empty pair of braces at the place where the name is, which means that we will just ignore it. 
+Some explanation is needed here. A `parser` works like a regular expression. It tries its best to match the response from the model to the pattern you gives to it. In this case, the "pattern" is "|someone's name|: |some message|". We put an empty pair of braces at the place where the name is, which means that we will just ignore it. 
 
-For the later one, we actually write a Python program to be executed. The `result` variable will be assigned the value of `__`. The `__` is a special variable in Rosemary that represents the part it matches, i.e., the "[[some message]]" part. As a result, the `result` variable will be assigned the message part of the response.
+For the later one, we actually write a Python program to be executed. The `result` variable will be assigned the value of `__`. The `__` is a special variable in Rosemary that represents the part it matches, i.e., the "|some message|" part. As a result, the `result` variable will be assigned the message part of the response.
 
 Finally, remember the `target` attribute we set in the `petal` tag? The `result` variable will be the return value of the function. Therefore, the function will ultimately return the message part of the response.
 
