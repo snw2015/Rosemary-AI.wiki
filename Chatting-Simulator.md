@@ -84,7 +84,7 @@ Each petal can contain a formatter and a parser. The formatter is used to genera
 ```html
 <formatter>
     <gpt.chat>
-        <message role="'system'">
+        <message role="'user'">
             
         </message>
     </gpt.chat>
@@ -94,7 +94,7 @@ Each petal can contain a formatter and a parser. The formatter is used to genera
 Now, we need to think what the prompt should be like. At the beginning, we tell the model the basic information about the two talkers and the topic:
 
 ```html
-<message role="'system'">
+<message role="'user'">
     You are {self.name}, {self.description}.
     You are talking to {to.name}, {to.description}.
     You are talking about {topic}.
@@ -104,7 +104,7 @@ Now, we need to think what the prompt should be like. At the beginning, we tell 
 But wait, what if the user forget to give us a topic, or it is an empty string? The output prompt will become something like 'You are talking about .' which is weird. We can use a `if` tag to handle this situation:
 
 ```html
-<message role="'system'">
+<message role="'user'">
     You are {self.name}, {self.description}.
     You are talking to {to.name}, {to.description}.
     <if condition="topic">
@@ -118,7 +118,7 @@ Now the sentence about the topic will only be output when the topic is not empty
 Next, we need to add the conversation history to the prompt. We can use a loop to iterate over the history list and output each message:
 
 ```html
-<message role="'system'">
+<message role="'user'">
     ...
     <for var="message" in="self.history">
         {message[0]}: {message[1]}
@@ -131,7 +131,7 @@ Each element of `history` in the Python class we defined is a tuple of two eleme
 We want a different behavior when the history is empty. We can use the `if` tag again, but this time twice: one for the empty history and one for the non-empty history:
 
 ```html
-<message role="'system'">
+<message role="'user'">
     ...
     <if cond="not self.history">
         Generate the first sentence you want to talk to {to.name}.
@@ -150,7 +150,7 @@ There is no `else` tag in Rosemary: all you need to do is just another `if` tag.
 Finally, if you are familiar with prompt engineering, you may know that it is important to specify the format of the output. This will be the last part of our formatter:
 
 ```html
-<message role="'system'">
+<message role="'user'">
     ...
     Write down the next sentence you want to say to {to.name} in the following format:
     YOUR_NAME: YOUR_SENTENCE
@@ -260,8 +260,9 @@ class Chatter:
 alice = Chatter('Alice', 'a smart girl who is good at Math and Science')
 bob = Chatter('Bob', 'a naughty boy who likes playing games')
 topic = "chess"
+N = 5
 
-for _ in range(5):
+for _ in range(N):
     alice.talk_to(to=bob, topic=topic)
     print(bob.history[-1])
     bob.talk_to(to=alice, topic=topic)
@@ -275,7 +276,7 @@ for _ in range(5):
 <petal name="generate" var="to, topic" target="result">
     <formatter>
         <gpt.chat>
-            <message role="'system'">
+            <message role="'user'">
                 You are {self.name}, {self.description}.
                 You are talking to {to.name}, {to.description}.
                 <if cond="topic">
