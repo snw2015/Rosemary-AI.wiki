@@ -30,15 +30,15 @@ def generate_message(self, to, topic):
     pass
 
 def talk_to(self, to, topic):
-    message = self.generate_message(to=to, topic=topic)
+    message = self.generate_message(to, topic)
     self.history.append((self.name, message))
     to.receive(self.name, message)
 ```
 
-> [!Warning]
-> Do not omit the keyword parameter notation `to=to, topic=topic` when using the `generate_message` function (don't write `generate_message(to, topic)`). It is necessary for Rosemary to know the name of the parameters by passing them in this style.
-
 Even if we have not implemented the `generate_message` function now, we decided that it should take another `Chatter` and a topic string as input and output a message string. That will help us design our RML template later.
+
+> [!Note]
+> You can add type hints to a petal if you want. Rosemary will check the type of the arguments and return value to ensure the consistency between the Python code and the RML template. However, not all types are supported yet (mainly the forward reference types).
 
 Finally, as we can see from the `talk_to` method, each `Chatter` should have a `receive` method to receive messages from others:
 
@@ -196,7 +196,7 @@ The `load` function loads the RML file and store the petal in a namespace called
 Next, add a decorator before the `generate_message` function:
 
 ```python
-@petal('chat', 'generate', bind=True, model_name='gpt-4o')
+@petal('chat', 'generate', model_name='gpt-4o')
 def generate_message(self, to, topic):
     pass
 ```
@@ -204,8 +204,7 @@ def generate_message(self, to, topic):
 The `petal` decorator takes four arguments:
 1. `'chat'` indicates the namespace we defined in the `load` function.
 2. `'generate'` is the name of the petal we defined in the RML file.
-3. `bind=True` means this function is bound to an object, i.e., it is a method of a class. This allows the petal to use the `self` variable as a reference to the object.
-4. `model_name` defines the name of the model we want to use. In this case, we use the GPT-4o model since 3.5 will sometimes return some hallucinations (they will still chat happily, though).
+3. `model_name` defines the name of the model we want to use. In this case, we use the GPT-4o model since 3.5 will sometimes return some hallucinations (they will still chat happily, though).
 
 ## Run The Program
 
@@ -244,12 +243,12 @@ class Chatter:
         self.name = name
         self.description = description
 
-    @petal('chat', 'generate', bind=True, model_name='gpt-4o')
+    @petal('chat', 'generate', model_name='gpt-4o')
     def generate_message(self, to, topic):
         pass
 
     def talk_to(self, to, topic):
-        message = self.generate_message(to=to, topic=topic)
+        message = self.generate_message(to, topic)
         self.history.append((self.name, message))
         to.receive(speaker_name=self.name, message=message)
 
