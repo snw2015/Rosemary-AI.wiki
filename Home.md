@@ -5,18 +5,19 @@ If you have not, we highly recommand you to first try the 'quick-start' example 
 
 ## Examples
 ### [Chatting Simulator](https://github.com/snw2015/Rosemary-AI/wiki/Chatting-Simulator)
-### [Infinite Chatbot]()
+### [Infinite Chatbot]
 
 ## Basic Guides
-### [Formatter]()
-### [Parser]()
-### [Corolla and Template]()
-### [Function Binding]()
+### [Formatter]
+### [Parser]
+### [Corolla and Template]
+### [Function Binding]
 
 ## Advanced Guides
-### [Custom Generator]()
-### [Create Formatters For Generators]()
+### [Custom Generator]
+### [Create Formatters For Generators]
 
-## APIs
-### [RML Syntax Reference]()
-### [API Reference]()
+## Documentation
+### [RML Syntax Reference](https://github.com/snw2015/Rosemary-AI/wiki/API-Reference)
+### [API Reference]
+### [Built-in 'Common' Library]

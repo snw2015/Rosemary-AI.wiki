@@ -1,0 +1,74 @@
+# API Reference
+## module `rosemary-ai`
+### methods and decorators
+#### load
+```Python
+load(name: str, src_path: str) -> None
+```
+Load the RML codes from specified file path. The loaded RML codes will be stored in the global environment with the specified name, which can be used in petal decorator.
+
+#### petal
+```Python
+petal(rosemary_name: str, function_name: str, stream=False, model_name: str = None, options: Dict[str, Any] = None) -> Callable[[Callable], Callable]
+```
+
+Make the function a petal. `rosemary_name` is the name of the RML code file set by `name` in the `load` method. `function_name` is the name of the petal in the RML code.
+
+If `stream` is True, the decorated function will return a generator.
+
+`model_name` is the name of the AI model.
+
+`options` is the options for the model. Different models may have different options.
+
+Example:
+```Python
+@petal('templates', 'refine', stream=True, model_name='gpt-4o')
+def refine(text: str, language: str = 'English') -> Dict[str, str]:
+    pass
+```
+The above code will attach the `refine` petal in the `templates` RML code to the `refine` function. The function will return a generator which finally returns a dictionary.
+
+The parameters and type hints is not necessary, but it is recommended to add them to enable Rosemary's type checking and make code more readable. Moreover, if the parameter list is not given, you must call the function with keyword arguments (e.g. `refine(text='Hello')`).
+
+Following parameters can be used in the decorated function:
+- All the parameters defined by `var` attribute in the RML code.
+- `target_obj: Any`: The target object for the parser to put the extracted data in. By default, it will be an empty dictionary. It will also be the final return value of the function.
+- `model_name: str`: The name of the AI model. If omitted, the model name will be the same as the model name in the `petal` decorator.
+- `options: Dict[str, Any]`: The options for the model. The options will override the options in the `petal` decorator.
+
+A petal can be attached to either a function or a method. For a method, the first parameter should be `self` and the `self` variable will be accessible in the RML code.
+
+#### set_verbose
+```Python
+set_verbose(verbose: bool) -> None
+```
+Set the verbose mode. If verbose is True, the package will print more information for debugging.
+
+By default, verbose mode is not enabled.
+
+#### set_logger
+```Python
+set_logger(logger: logging.Logger) -> None
+```
+Set a logger for Rosemary to use. By default, Rosemary will use a logger get by `logging.getLogger('rosemary')`.
+
+#### set_logging_level
+```Python
+set_logging_level(level: int | str) -> None
+```
+
+Set the logging level of current logger. The value should be in the same format as in the `logging` module.
+
+#### register_generator
+```Python
+register_generator(model_name: str | List[str], generator: AbstractContentGenerator) -> None
+```
+Register a generator to the global environment. The generator will be used in the `petal` decorator by setting the `model_name` parameter.
+
+If the `model_name` is a list of strings, the generator will be registered to all the names in the list.
+
+#### generator_list
+```Python
+generator_list() -> List[str]
+```
+Get the full list of registered generators' names. User-added generators by using `register_generator` will also be included.
