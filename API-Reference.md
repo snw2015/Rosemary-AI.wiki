@@ -34,6 +34,9 @@ Following parameters can be used in the decorated function:
 - `target_obj: Any`: The target object for the parser to put the extracted data in. By default, it will be an empty dictionary. It will also be the final return value of the function.
 - `model_name: str`: The name of the AI model. If omitted, the model name will be the same as the model name in the `petal` decorator.
 - `options: Dict[str, Any]`: The options for the model. The options will override the options in the `petal` decorator.
+- `max_tries: int = 1`: The maximum number of tries for the parser to try to extract data. If the parser fails to extract data after `max_tries` tries, the function will raise a `ParsingFailedException` exception. If the number is negative, at most 1000 tries will be done. If the number is 0, an exception will always be raised. Note that the process will **not** be retried if the execution failed due to the AI model, e.g. the error of network connection or timeout.
+- `dry_run: bool = False`: If True, the function will process without executing the AI model. The raw data passed to the parser will instead become the return value defined in the decorated (original) function. For streaming mode, the original function should return a generator.
+
 
 A petal can be attached to either a function or a method. For a method, the first parameter should be `self` and the `self` variable will be accessible in the RML code.
 
