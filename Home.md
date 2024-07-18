@@ -18,6 +18,6 @@ If you have not, we highly recommand you to first try the 'quick-start' example 
 ### [Create Formatters For Generators]
 
 ## Documentation
-### [RML Syntax Reference]
+### [RML Syntax Reference](https://github.com/snw2015/Rosemary-AI/wiki/RML-Syntax-Reference)
 ### [API Reference](https://github.com/snw2015/Rosemary-AI/wiki/API-Reference)
 ### [Built-in 'Common' Library]
