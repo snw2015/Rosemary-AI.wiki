@@ -349,7 +349,7 @@ will match responses with title, author and publish date given, even if some of 
 
 ```HTML
 <parser>
-    <for range="3" try="True">
+    <for range="3" try>
         <optional>
             <or>
                 Title: {title = __}
