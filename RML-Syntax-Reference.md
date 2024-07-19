@@ -45,7 +45,8 @@ When a petal or a template is used, you can call it with the corolla name and th
 Define a petal. A petal is a function that can be called in the code. A petal must have one formatter and not more than one parser.
 #### Attributes
 - `name` (required): The name of the petal. The name is case-insensitive. There is no special constraint on the naming rule.
-- `var`: The parameter list of the petal function, separated by commas. The parameter name should be a valid Python variable name. It is possible but not recommended to use the same name as the reserved keywords in Python or Rosemary.
+- `param`: The parameter list of the petal function, separated by commas. The parameter name should be a valid Python variable name. It is possible but not recommended to use the same name as the reserved keywords in Python or Rosemary.
+- `var` (deprecated): Alias of the `param` attribute. Will be removed in the future.
 - `target`: The name of the target object for the parser to put the extracted data in. This variable will only become available in parser but not in the formatter. It will also be the final return value of the function. If not given, the function will always return `None`. The naming rule is the same as the parameter list.
 
 ### `<formatter>`
@@ -89,13 +90,14 @@ Define a template. A template can be used inside a formatter, a parser or anothe
 
 #### Attributes
 - `name` (required): The name of the template. The name is case-insensitive. The naming rule is the same as the corolla / petal name.
-- `var`: The parameter list of the template, separated by commas. The parameter name should be a valid HTML attribute name. Parameters will be used by the template-user to pass data by attribute.
+- `param`: The parameter list of the template, separated by commas. The parameter name should be a valid HTML attribute name. Parameters will be used by the template-user to pass data by attribute.
+- `var`: Alias of the `param` attribute. Will be removed in the future.
 - `slot`: The slot list of the template, separated by commas. The slot name should be valid tag name. Slots will be used by the template-user to pass data by child-tags.
 
 For example, the following template:
 
 ```HTML
-<template name="greet" var="name">
+<template name="greet" param="name">
     Hello, {name}!
 </template>
 ```
@@ -114,7 +116,7 @@ Note that the value of `name` will be evaluated as a Python expression, so you s
 The next example shows how to use the slot:
 
 ```HTML
-<template name="greet" var="name" slot="prefix">
+<template name="greet" param="name" slot="prefix">
     <prefix/>Hello, {name}!
 </template>
 
@@ -133,7 +135,7 @@ will result in "The user says: Hello, Alice!" being generated.
 The same slot name can be used multiple times in a template. The slot will be replaced by the content passed by the user in the same order. For example:
 
 ```HTML
-<template name="expand" var="lst" slot="divider">
+<template name="expand" param="lst" slot="divider">
     {lst[0]}<divider/>{lst[1]}<divider/>{lst[2]}
 </template>
 
@@ -156,7 +158,7 @@ All the syntax which is possible in a formatter / parser can be used in a slot i
 If the name of a slot starts with "*", it will be treated as an infinite slot. The user of the template can pass one tag but the same content will be repeated multiple times. For example:
 
 ```HTML
-<template name="expand" var="lst" slot="divider">
+<template name="expand" param="lst" slot="divider">
     {lst[0]}<divider/>{lst[1]}<divider/>{lst[2]}
 </template>
 
@@ -178,7 +180,7 @@ If multiple slots are passed, the slots will first be used in order, and then th
 If the name of a slot starts with "@", it will be treated as a default slot. The user of the template can omit the slot tag and the content inside the whole template call will be used as the slot. For example:
 
 ```HTML
-<template name="expand" var="lst" slot="@divider">
+<template name="expand" param="lst" slot="@divider">
     {lst[0]}<divider/>{lst[1]}<divider/>{lst[2]}
 </template>
 

@@ -73,7 +73,7 @@ Finally, we come to the most important part of this example: how to implement th
 ```html
 <import path="common"/>
 
-<petal name="generate" var="to, topic" target="result">
+<petal name="generate" param="to, topic" target="result">
 </petal>
 ```
 
@@ -272,7 +272,7 @@ for _ in range(N):
 ```html
 <import path="common"/>
 
-<petal name="generate" var="to, topic" target="result">
+<petal name="generate" param="to, topic" target="result">
     <formatter>
         <gpt.chat>
             <message role="'user'">

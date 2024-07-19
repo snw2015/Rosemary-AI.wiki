@@ -30,7 +30,7 @@ Generate chat messages for chat-completion models, such as GPT (GPT-3.5 or later
 #### Example
 
 ```HTML
-<petal name="define" var="obj">
+<petal name="define" param="obj">
     <formatter>
         <gpt.chat max_tokens="50" temperature="0.7" timeout="10">
             <message role="'system'">
@@ -63,7 +63,7 @@ Note that different models may have different supported values and default value
 - `@prompt`: The text prompt for the image generation.
 
 ```HTML
-<petal name="create_photo" target="result" var="object_name">
+<petal name="create_photo" target="result" param="object_name">
     <formatter>
         <gpt.image.generate quality="'standard'" size="'1024x1024'" style="'natural'">
             Create a picture of only {object_name}.
