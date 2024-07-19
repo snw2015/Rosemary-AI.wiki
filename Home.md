@@ -20,4 +20,4 @@ If you have not, we highly recommand you to first try the 'quick-start' example 
 ## Documentation
 ### [RML Syntax Reference](https://github.com/snw2015/Rosemary-AI/wiki/RML-Syntax-Reference)
 ### [API Reference](https://github.com/snw2015/Rosemary-AI/wiki/API-Reference)
-### [Built-in 'Common' Library]
+### [Built-in "Common" Library](https://github.com/snw2015/Rosemary-AI/wiki/Built-In-Library)
