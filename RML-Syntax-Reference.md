@@ -48,6 +48,7 @@ Define a petal. A petal is a function that can be called in the code. A petal mu
 - `param`: The parameter list of the petal function, separated by commas. The parameter name should be a valid Python variable name. It is possible but not recommended to use the same name as the reserved keywords in Python or Rosemary.
 - `var` (deprecated): Alias of the `param` attribute. Will be removed in the future.
 - `target`: The name of the target object for the parser to put the extracted data in. This variable will only become available in parser but not in the formatter. It will also be the final return value of the function. If not given, the function will always return `None`. The naming rule is the same as the parameter list.
+- `model_name`: The default model name of the petal. This will be overridden by the `model_name` parameter in the decorator or the function call.
 
 ### `<formatter>`
 Define a formatter. The formatter defines how the input parameters of the function will be formatted before into the prompt.

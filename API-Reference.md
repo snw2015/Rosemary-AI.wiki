@@ -40,6 +40,9 @@ Following parameters can be used in the decorated function:
 
 A petal can be attached to either a function or a method. For a method, the first parameter should be `self` and the `self` variable will be accessible in the RML code.
 
+If what you want is an **asynchronous** petal, just add the `async` keyword before the `def` keyword in original definition.
+
+
 ### set_verbose
 ```Python
 set_verbose(verbose: bool) -> None
