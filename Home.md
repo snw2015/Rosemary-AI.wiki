@@ -5,7 +5,7 @@ If you have not, we highly recommand you to first try the 'quick-start' example 
 
 ## Examples
 ### [Chatting Simulator](https://github.com/snw2015/Rosemary-AI/wiki/Chatting-Simulator)
-### [Infinite Chatbot]
+### [Infinite Chatbot](https://github.com/snw2015/Rosemary-AI/wiki/Infinite-Chatbot)
 
 ## Basic Guides
 ### [Formatter]

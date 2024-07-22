@@ -305,3 +305,7 @@ for _ in range(N):
 </petal>
 ```
 
+## What's Next?
+You may also be interested in a more complex example [Infinite Chatbot](https://github.com/snw2015/Rosemary-AI/wiki/Infinite-Chatbot). This example also demonstrates the asynchronous feature of Rosemary.
+
+You can also check the [API Reference](https://github.com/snw2015/Rosemary-AI/wiki/API-Reference) and [RML Syntax](https://github.com/snw2015/Rosemary-AI/wiki/RML-Syntax-Reference) for more information about Rosemary.
