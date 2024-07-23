@@ -83,11 +83,11 @@ Each petal can contain a formatter and a parser. The formatter is used to genera
 
 ```html
 <formatter>
-    <gpt.chat>
+    <text.chat>
         <message role="'user'">
             
         </message>
-    </gpt.chat>
+    </text.chat>
 </formatter>
 ```
 
@@ -196,7 +196,7 @@ The `load` function loads the RML file and store the petal in a namespace called
 Next, add a decorator before the `generate_message` function:
 
 ```python
-@petal('chat', 'generate', model_name='gpt-4o')
+@petal('chat', 'generate', model_name='gpt-4o-m')
 def generate_message(self, to, topic):
     pass
 ```
@@ -204,7 +204,7 @@ def generate_message(self, to, topic):
 The `petal` decorator takes four arguments:
 1. `'chat'` indicates the namespace we defined in the `load` function.
 2. `'generate'` is the name of the petal we defined in the RML file.
-3. `model_name` defines the name of the model we want to use. In this case, we use the GPT-4o model since 3.5 will sometimes return some hallucinations (they will still chat happily, though).
+3. `model_name` defines the name of the model we want to use. In this case, we use the GPT-4o mini model since 3.5 will sometimes return some hallucinations (they will still chat happily, though).
 
 ## Run The Program
 
@@ -243,7 +243,7 @@ class Chatter:
         self.name = name
         self.description = description
 
-    @petal('chat', 'generate', model_name='gpt-4o')
+    @petal('chat', 'generate', model_name='gpt-4o-m')
     def generate_message(self, to, topic):
         pass
 
@@ -274,7 +274,7 @@ for _ in range(N):
 
 <petal name="generate" param="to, topic" target="result">
     <formatter>
-        <gpt.chat>
+        <text.chat>
             <message role="'user'">
                 You are {self.name}, {self.description}.
                 You are talking to {to.name}, {to.description}.
@@ -296,7 +296,7 @@ for _ in range(N):
                 Alice: Hello, how do you do?
                 Keep your answer in one line and not over 40 words.
             </message>
-        </gpt.chat>
+        </text.chat>
     </formatter>
 
     <parser>

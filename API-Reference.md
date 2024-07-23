@@ -36,6 +36,7 @@ Following parameters can be used in the decorated function:
 - `options: Dict[str, Any]`: The options for the model. The options will override the options in the `petal` decorator.
 - `max_tries: int = 1`: The maximum number of tries for the parser to try to extract data. If the parser fails to extract data after `max_tries` tries, the function will raise a `ParsingFailedException` exception. If the number is negative, at most 1000 tries will be done. If the number is 0, an exception will always be raised. Note that the process will **not** be retried if the execution failed due to the AI model, e.g. the error of network connection or timeout.
 - `dry_run: bool = False`: If True, the function will process without executing the AI model. The raw data passed to the parser will instead become the return value defined in the decorated (original) function. For streaming mode, the original function should return a generator.
+- `api_key: str = None`: The API key for the AI model. If omitted, Rosemary will try to get the pre-set global API key (If the global API key is not set, `None` will be passed to the model API. Some APIs (such as GPT) may try to retrieve the key from your system environment variables).
 
 
 A petal can be attached to either a function or a method. For a method, the first parameter should be `self` and the `self` variable will be accessible in the RML code.
@@ -77,3 +78,15 @@ If the `model_name` is a list of strings, the generator will be registered to al
 generator_list() -> List[str]
 ```
 Get the full list of registered generators' names. User-added generators by using `register_generator` will also be included.
+
+### set_api_key
+```Python
+set_api_key(provider: str, api_key: str) -> None
+```
+Set the global API key for the specified provider. The provider should be the name of the AI model provider, such as `OpenAI`. Refer to [tables here](https://github.com/snw2015/Rosemary-AI?tab=readme-ov-file#model-support) for the supported providers.
+
+### api_keys
+```Python
+def api_keys() -> Dict[str, str]
+```
+Get all the global keys in a dictionary maps from the provider name to the API key.

@@ -58,7 +58,7 @@ Next is the RML code for the first function `chat`:
 ```html
 <petal name="chat" var="history, summary" model_name="gpt-4o-mini">
     <formatter>
-        <gpt.chat>
+        <text.chat>
             <message role="'system'">
                 Your are a chatbot. Reply to the user politely and concisely. Keep your answer within 30 words.
                 <br/>
@@ -76,19 +76,19 @@ Next is the RML code for the first function `chat`:
                     {msg[1]}
                 </message>
             </for>
-        </gpt.chat>
+        </text.chat>
     </formatter>
 </petal>
 ```
 
-Note how we use `<for>` tag in the `<gpt.chat>` template to dynamically generate `<message>` slots. We also gave the default model name `gpt-4o-mini` to the function as an attribute, so that we do not need to configure the model name in the Python script.
+Note how we use `<for>` tag in the `<text.chat>` template to dynamically generate `<message>` slots. We also gave the default model name `gpt-4o-mini` to the function as an attribute, so that we do not need to configure the model name in the Python script.
 
 Here is the code for next two functions:
 
 ```html
 <petal name="summarize_dialogue" var="history, summary" model_name="gpt-4o-mini">
     <formatter>
-        <gpt.chat>
+        <text.chat>
             <message role="'system'">
                 An AI assistant and a user is chatting. Your task is to summarize the recent conversation between them.
                 Your output should be a concise summary of the conversation, capturing the main topics and the flow of the dialogue. The result should be in the format like this:
@@ -105,7 +105,7 @@ Here is the code for next two functions:
                     <br/>
                 </for>
             </message>
-        </gpt.chat>
+        </text.chat>
     </formatter>
 </petal>
 ```
@@ -113,7 +113,7 @@ Here is the code for next two functions:
 ```html
 <petal name="summarize_two_paragraph" var="paragraph1, paragraph1" model_name="gpt-4o-mini">
     <formatter>
-        <gpt.chat>
+        <text.chat>
             <message role="'system'">
                 An AI assistant and a user is chatting. Your task is to summarize the two dialogue history paragraphs about their conversation.
                 Your output should be a concise summary of the two paragraphs, capturing the main topics and the flow of the dialogue. The result should be in the format like this:
@@ -129,7 +129,7 @@ Here is the code for next two functions:
                 The second paragraph is:
                 {paragraph2}
             </message>
-        </gpt.chat>
+        </text.chat>
     </formatter>
 </petal>
 ```
@@ -345,7 +345,7 @@ asyncio.run(main())
 
 <petal name="chat" var="history, summary" model_name="gpt-4o-mini">
     <formatter>
-        <gpt.chat>
+        <text.chat>
             <message role="'system'">
                 Your are a chatbot. Reply to the user politely and concisely. Keep your answer within 30 words.
                 <br/>
@@ -363,13 +363,13 @@ asyncio.run(main())
                     {msg[1]}
                 </message>
             </for>
-        </gpt.chat>
+        </text.chat>
     </formatter>
 </petal>
 
 <petal name="summarize_dialogue" var="history, summary" model_name="gpt-4o-mini">
     <formatter>
-        <gpt.chat>
+        <text.chat>
             <message role="'system'">
                 An AI assistant and a user is chatting. Your task is to summarize the recent conversation between them.
                 Your output should be a concise summary of the conversation, capturing the main topics and the flow of the dialogue. The result should be in the format like this:
@@ -386,13 +386,13 @@ asyncio.run(main())
                     <br/>
                 </for>
             </message>
-        </gpt.chat>
+        </text.chat>
     </formatter>
 </petal>
 
 <petal name="summarize_two_paragraph" var="paragraph1, paragraph1" model_name="gpt-4o-mini">
     <formatter>
-        <gpt.chat>
+        <text.chat>
             <message role="'system'">
                 An AI assistant and a user is chatting. Your task is to summarize the two dialogue history paragraphs about their conversation.
                 Your output should be a concise summary of the two paragraphs, capturing the main topics and the flow of the dialogue. The result should be in the format like this:
@@ -408,7 +408,7 @@ asyncio.run(main())
                 The second paragraph is:
                 {paragraph2}
             </message>
-        </gpt.chat>
+        </text.chat>
     </formatter>
 </petal>
 ```

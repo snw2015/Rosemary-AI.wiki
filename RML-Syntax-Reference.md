@@ -30,9 +30,31 @@ The comment in RML is similar to HTML. You can use `<!-- -->` to wrap the commen
 
 ## Core Tags
 ### `<import>`
-Import another RML file. The imported corollas, petals and templates can directly be referred to in the current file / corolla.
+Import another RML file. By default, the imported corollas, petals and templates can directly be referred to in the current file / corolla.
 #### Attributes
 - `path` (required): The path of the file to import, including the extension. The path is relative to the current file. The only special path is `common`, which refers to the built-in common library.
+- `element`: The element list to import. If not given, all the elements in the file will be imported. An element can be a corolla, a petal or a template. You can use full name to indicate an element in a corolla. Multiple elements should be separated by commas (`,`).
+- `as`: The alias of the imported file or element. If no `element` is given, all the imported elements will be put into a corolla named by the alias, and the corolla will be put into current namespace. If `element` is given, the elements will be put into the current namespace with the aliases respectively. In this case, a list of aliases should be given, separated by commas (`,`).
+
+#### Use Cases
+Suppose there has been a file named `a.rml` with the following content:
+```HTML
+<template name="t"/>
+<corolla name="b">
+    <template name="t"/>
+</corolla>
+```
+And the current file is `c.rml`:
+```HTML
+<import path="a.rml"/> <!-- namespace: [t, b] -->
+<import path="a.rml" as="a"/> <!-- namespace: [a] (a.t, a.b can be used) -->
+<import path="a.rml" element="t"/> <!-- namespace: [t] -->
+<import path="a.rml" element="t" as="t1"/> <!-- namespace: [t1] -->
+<import path="a.rml" element="t,b" as="t1,b1"/> <!-- namespace: [t1, b1] -->
+<import path="a.rml" element="b.t"/> <!-- namespace: [t] (=b.t in a) -->
+<import path="a.rml" element="b.t" as="t1"/> <!-- namespace: [t1] -->
+```
+
 
 ### `<corolla>`
 Define a corolla. A corolla is a collection of corollas, petals and templates.
