@@ -88,6 +88,7 @@ will generate a prompt similar to `f'The length of the text is {len(text)}.'` in
 ### `<parser>`
 Define a parser. The parser defines how the output of the AI model will be processed.
 
+
 The parser works like a regular expression. It will try to match the text patterns defined with the AI model response. A `{` `}` pair in the parser will be treated as `.*` in the regular expression, i.e., it will match any text. And the content inside the pair will be executed as a Python code, with a special variable `__` which stores the matched text. For example:
 
 ```HTML
@@ -107,6 +108,10 @@ If only blank characters are in the `{` `}` pair, the matched text will be ignor
 will match responses like "Alice:Hello, Bob!" or "Bob:\tHello, Alice!" (a tab is between ":" and "Hello") or even "Alice: It is a good day! Hello, Bob!"
 
 If the parser is omitted in a petal, the received response will be directly returned as the result of the function.
+
+#### Attributes
+- `strict`: A boolean expression. If true, the strict mode will be turned on. Normally the parser will ignore the blank characters *between text and python code*. That is, when dueling with "Hello {...}" the parser will match both "Hello world" and "Hello, world", where the latter will match ", world" as the result. With the strict mode turned on, the parser will take that whitespace into account and will fail to match "Hello, world" (it cannot find "Hello "). The default value is false.
+
 
 ### `<template>`
 Define a template. A template can be used inside a formatter, a parser or another template to represent some common text pattern between them.

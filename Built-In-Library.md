@@ -12,7 +12,6 @@ To use the "Common" library, you need to import it first, by passing special nam
 the `<import>` tag.
 
 ```HTML
-
 <import path="common" name="common"/>
 ```
 
@@ -60,7 +59,7 @@ string which can be processed in a `<parser>`.
 - `max_tokens`: The maximum number of tokens to generate. The default value varies depending on the models.
 - `temperature`: The temperature of the sampling. For now, please insure the value is within the range that the model
   provider supports.
-- `timeout`: The maximum time to wait for the model to generate the response (in seconds).
+- `timeout`: ***Deprecated* (This attribute will be removed in the future. Use `timeout` parameter in Python code instead)** The maximum time to wait for the model to generate the response (in seconds).
 
 #### Slots
 
