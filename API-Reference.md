@@ -8,7 +8,7 @@ Load the RML codes from specified file path. The loaded RML codes will be stored
 
 ### petal
 ```Python
-petal(rosemary_name: str, function_name: str, stream=False, model_name: str = None, options: Dict[str, Any] = None) -> Callable[[Callable], Callable]
+petal(rosemary_name: str, function_name: str, stream=False, model_name: str = None, options: Dict[str, Any] = None, api_key: str = None) -> Callable[[Callable], Callable]
 ```
 
 Make the function a petal. `rosemary_name` is the name of the RML code file set by `name` in the `load` method. `function_name` is the name of the petal in the RML code.
@@ -18,6 +18,8 @@ If `stream` is True, the decorated function will return a generator.
 `model_name` is the name of the AI model.
 
 `options` is the options for the model. Different models may have different options.
+
+`api_key` will be the default API key for the model. If omitted, the global API key (set by [`set_api_key`](https://github.com/snw2015/Rosemary-AI/wiki/API-Reference#set_api_key) function) will be used. It will also be overridden by the `api_key` parameter in the decorated function.
 
 Example:
 ```Python
@@ -90,3 +92,9 @@ Set the global API key for the specified provider. The provider should be the na
 def api_keys() -> Dict[str, str]
 ```
 Get all the global keys in a dictionary maps from the provider name to the API key.
+
+### set_dry_run
+```Python
+set_dry_run(dry_run: bool = True) -> None
+```
+Enable or disable the global dry run mode. If enabled, the AI model will not be executed. This will be overridden by directly passing the `dry_run` parameter to a function.
