@@ -88,6 +88,22 @@ string which can be processed in a `<parser>`.
 
 *Deprecated.* This is an alias of `<text.chat>`.
 
+### `<text.embedding>`
+
+Generate embeddings for text.
+
+#### Supported Models
+
+| Provider  | Model             |
+|-----------|-------------------|
+| OpenAI    | Embedding 3 Small |
+| OpenAI    | Embedding 3 Large |
+| OpenAI    | Embedding Ada 002 |
+
+#### Attributes
+
+- `dimensions`: The dimensions of the embedding vector. The default value varies depending on the models.
+
 ### `<image.dall-e>`
 
 Generate image from a text prompt using DALL-E models. The return value will be a string of the image URL.
