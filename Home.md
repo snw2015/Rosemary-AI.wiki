@@ -11,3 +11,6 @@ If you have not, we highly recommend you to first try the 'quick-start' example 
 ### [RML Syntax Reference](https://github.com/snw2015/Rosemary-AI/wiki/RML-Syntax-Reference)
 ### [API Reference](https://github.com/snw2015/Rosemary-AI/wiki/API-Reference)
 ### [Built-in "Common" Library](https://github.com/snw2015/Rosemary-AI/wiki/Built-In-Library)
+
+## Others
+### [VS Code settings](https://github.com/snw2015/Rosemary-AI/wiki/VS-Code-Settings)
