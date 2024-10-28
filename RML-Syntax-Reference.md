@@ -470,7 +470,7 @@ And the XML example can be written as:
 
 It is similar to the `<![CDATA[]]>` syntax in XML. We choose this syntax for easy implementation as well as the readability.
 
-Also, it is very easy if you want to escape the `[<RAW>[` and `]<RAW>]` in the prompt. Just use `[<<RAW>>[` and `]<<RAW>>]` respectively.
+Also, it is very easy to escape the `[<RAW>[` and `]<RAW>]` in the prompt. Just use `[<<RAW>>[` and `]<<RAW>>]` respectively.
 
 
 ## Container Tags
