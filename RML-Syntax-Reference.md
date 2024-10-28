@@ -474,7 +474,7 @@ Also, it is very easy if you want to escape the `[<RAW>[` and `]<RAW>]` in the p
 
 
 ## Container Tags
-The container tags are only used in a formatter. They are used to form the generated content into some specific structure, which will be finally sent to the AI model. You only them when you want to create your custom generator. If you only use supported AI models, you can ignore them.
+The container tags are only used in a formatter. They are used to form the generated content into some specific structure, which will be finally sent to the AI model. You only use them when you want to create your custom generator. If you only use supported AI models, you can ignore them.
 
 ### `<list>`
 A list container. The content inside the tag will be generated as a list. Only the `<list-item>` tag is allowed inside the `<list>` tag. However, other tags like `<for>` or `<if>` can be used to dynamically generate the `<list-item>` tags.
