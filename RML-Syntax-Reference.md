@@ -395,6 +395,83 @@ will match responses with title, author and publish date given, even if some of 
 </parser>
 ```
 
+## Raw Data Representation
+Sometimes it becomes complicated to represent some special kinds of data in the RML code. For example, a list of dictionaries or a dictionary of lists.
+While the only two character pairs that need to be escaped are `{` `}` and `<` `>`, some prompts may need many of them.
+
+For example, you are prompting your model to generate a list of dictionaries. You can write following prompt for showing the example:
+```HTML
+<message>
+    Here is how the output should look like:
+    [
+        {{'name': 'Alice', 'age': 20}},
+        {{'name': 'Bob', 'age': 21}},
+        {{'name': 'Charlie', 'age': 22}},
+    ]
+<message>
+```
+
+It is readable, but not convenient especially when you directly copy the data from the code.
+
+Another example is when you want to interact with the model in the XML tag format. For example, you want to prompt the model to generate a XML file with the following content:
+```HTML
+<message>
+    The input will be given in the following format:
+    <<users>>
+        <<user>>
+            <<name>>Alice<</name>>
+            <<age>>20<</age>>
+        <</user>>
+        <<user>>
+            <<name>>Bob<</name>>
+            <<age>>21<</age>>
+        <</user>>
+        <<user>>
+            <<name>>Charlie<</name>>
+            <<age>>22<</age>>
+        <</user>>
+    <</users>>
+<message>
+```
+
+If you want to get rid of these duplicated brackets, Rosemary provides a solution for you: the raw data representation.
+In any prompt text, the content inside a pair of `[<RAW>[` and `]<RAW>]` will be treated as raw data and will be directly put into the prompt without any modification.
+
+For example, the previous example can be written as:
+```HTML
+<message>
+    Here is how the output should look like: [<RAW>[ [
+        {'name': 'Alice', 'age': 20},
+        {'name': 'Bob', 'age': 21},
+        {'name': 'Charlie', 'age': 22},
+    ] ]<RAW>]
+```
+
+And the XML example can be written as:
+```HTML
+<message>
+    The input will be given in the following format: [<RAW>[
+    <users>
+        <user>
+            <name>Alice</name>
+            <age>20</age>
+        </user>
+        <user>
+            <name>Bob</name>
+            <age>21</age>
+        </user>
+        <user>
+            <name>Charlie</name>
+            <age>22</age>
+        </user>
+    </users>]<RAW>]
+<message>
+```
+
+It is similar to the `<![CDATA[]]>` syntax in XML. We choose this syntax for easy implementation as well as the readability.
+
+Also, it is very easy if you want to escape the `[<RAW>[` and `]<RAW>]` in the prompt. Just use `[<<RAW>>[` and `]<<RAW>>]` respectively.
+
 
 ## Container Tags
 The container tags are only used in a formatter. They are used to form the generated content into some specific structure, which will be finally sent to the AI model. You only them when you want to create your custom generator. If you only use supported AI models, you can ignore them.
